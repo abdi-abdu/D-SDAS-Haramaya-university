@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Admin Portal - D-SDAS Haramaya University">
+    <meta name="theme-color" content="#dc3545">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Admin Login - D-SDAS</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/hu-logo.png">
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/admin.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+    <!-- Top Header Bar - Red for Admin -->
+    <div class="top-header admin-header">
+        <div class="header-content">
+            <div class="header-left">
+                <h1>HARAMAYA UNIVERSITY</h1>
+                <p>ADMINISTRATOR PORTAL</p>
+            </div>
+            <div class="header-right">
+                <div class="header-links">
+                    <a href="#" class="header-link">
+                        <i class="icon-security">🔒</i>
+                        <span data-en="Security Center" data-am="የደህንነት ማዕከል">Security Center</span>
+                    </a>
+                    <a href="#" class="header-link">
+                        <i class="icon-help">❓</i>
+                        <span data-en="Admin Help" data-am="የአስተዳዳሪ እገዛ">Admin Help</span>
+                    </a>
+                </div>
+                <select id="languageToggle" class="language-toggle">
+                    <option value="en">English</option>
+                    <option value="am">አማርኛ</option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content Area -->
+    <div class="main-wrapper">
+        <div class="login-container">
+            <div class="login-card admin-card">
+                <!-- University Logo -->
+                <div class="logo-section">
+                    <div class="university-logo-placeholder">
+                        <div class="logo-circle admin-logo">
+                            <span>HU</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Admin Badge -->
+                <div class="admin-badge">
+                    <span data-en="ADMINISTRATOR ACCESS" data-am="የአስተዳዳሪ መግቢያ">ADMINISTRATOR ACCESS</span>
+                </div>
+                
+                <!-- Login Title -->
+                <div class="login-title">
+                    <h2 data-en="SECURE LOGIN REQUIRED" data-am="ደህንነቱ የተጠበቀ መግቢያ ያስፈልጋል">SECURE LOGIN REQUIRED</h2>
+                </div>
+                
+                <!-- Login Form -->
+                <form id="adminLoginForm" class="login-form">
+                    <div class="form-group">
+                        <label for="adminUsername" data-en="Administrator Username" data-am="የአስተዳዳሪ ስም">Administrator Username</label>
+                        <input type="text" id="adminUsername" name="adminUsername" placeholder="Admin Username" required>
+                        <span class="error-message" id="adminUsernameError"></span>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="adminPassword" data-en="Secure Password" data-am="ደህንነቱ የተጠበቀ የይለፍ ቃል">Secure Password</label>
+                        <input type="password" id="adminPassword" name="adminPassword" placeholder="Password" required>
+                        <span class="error-message" id="adminPasswordError"></span>
+                    </div>
+                    
+                    <button type="submit" class="login-btn admin-login-btn" data-en="Secure Login" data-am="ደህንነቱ የተጠበቀ መግቢያ">Secure Login</button>
+                </form>
+                
+                <!-- Back Link -->
+                <div class="admin-access">
+                    <a href="index.html" data-en="← Back to Student Portal" data-am="← ወደ ተማሪ መግቢያ ተመለስ">← Back to Student Portal</a>
+                </div>
+                
+                <!-- Security Notice -->
+                <div class="security-notice">
+                    <h4 data-en="Security Notice" data-am="የደህንነት ማስታወቂያ">Security Notice</h4>
+                    <ul>
+                        <li data-en="Authorized personnel only" data-am="ለተፈቀደላቸው ሰዎች ብቻ">Authorized personnel only</li>
+                        <li data-en="All activities are monitored" data-am="ሁሉም እንቅስቃሴዎች ይከታተላሉ">All activities are monitored</li>
+                        <li data-en="Unauthorized access prohibited" data-am="ያልተፈቀደ መግቢያ የተከለከለ">Unauthorized access prohibited</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Activate Windows Watermark -->
+        <div class="watermark">
+            <span data-en="Activate Windows" data-am="ዊንዶውስን አንቃ">Activate Windows</span>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p>
+                <span data-en="Copyright © 2025" data-am="የቅጂ መብት © 2025">Copyright © 2025</span>
+                <a href="https://www.haramaya.edu.et" target="_blank">Haramaya University</a>
+                <span data-en="All rights reserved." data-am="ሁሉም መብቶች የተጠበቁ ናቸው።">All rights reserved.</span>
+            </p>
+        </div>
+    </footer>
+
+    <script src="js/language.js"></script>
+    <script src="js/admin-auth.js"></script>
+</body>
+</html>

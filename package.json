@@ -1,0 +1,54 @@
+{
+  "name": "dsdas-frontend",
+  "version": "1.0.0",
+  "description": "Dynamic Student Department Allocation System - Frontend",
+  "main": "index.html",
+  "scripts": {
+    "start": "python -m http.server 8000",
+    "dev": "python -m http.server 8000",
+    "serve": "npx http-server -p 8000 -c-1",
+    "build": "npm run minify-css && npm run minify-js",
+    "minify-css": "npx clean-css-cli -o css/styles.min.css css/styles.css css/admin.css css/responsive.css",
+    "minify-js": "npx terser js/*.js -o js/app.min.js --compress --mangle",
+    "validate-html": "npx html-validate *.html",
+    "validate-css": "npx stylelint css/*.css",
+    "test": "npm run validate-html && npm run validate-css",
+    "lighthouse": "npx lighthouse http://localhost:8000 --output html --output-path ./lighthouse-report.html",
+    "deploy": "npm run build && npm run test"
+  },
+  "keywords": [
+    "education",
+    "university",
+    "student-allocation",
+    "haramaya-university",
+    "ethiopia",
+    "bilingual",
+    "responsive",
+    "pwa"
+  ],
+  "author": "Haramaya University",
+  "license": "UNLICENSED",
+  "private": true,
+  "devDependencies": {
+    "clean-css-cli": "^5.6.2",
+    "html-validate": "^8.7.4",
+    "http-server": "^14.1.1",
+    "lighthouse": "^11.4.0",
+    "stylelint": "^15.11.0",
+    "terser": "^5.24.0"
+  },
+  "browserslist": [
+    "> 1%",
+    "last 2 versions",
+    "not dead",
+    "not ie 11"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/haramaya-university/dsdas-frontend.git"
+  },
+  "bugs": {
+    "url": "https://github.com/haramaya-university/dsdas-frontend/issues"
+  },
+  "homepage": "https://dsdas.haramaya.edu.et"
+}

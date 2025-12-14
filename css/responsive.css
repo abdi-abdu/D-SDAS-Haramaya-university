@@ -1,0 +1,313 @@
+/* Mobile-first responsive design */
+
+/* Small devices (landscape phones, 576px and up) */
+@media (max-width: 575.98px) {
+    .container {
+        padding: 0 15px;
+    }
+    
+    .header {
+        flex-direction: column;
+        gap: 1rem;
+        text-align: center;
+        padding: 1.5rem 0;
+    }
+    
+    .logo-section {
+        justify-content: center;
+    }
+    
+    .title-section h1 {
+        font-size: 1.2rem;
+    }
+    
+    .header-controls {
+        justify-content: center;
+    }
+    
+    /* Login adjustments */
+    .login-container {
+        padding: 1.5rem;
+        margin: 1rem 0;
+    }
+    
+    .login-form h2 {
+        font-size: 1.5rem;
+    }
+    
+    /* Student dashboard mobile */
+    .student-info {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+    
+    .info-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .countdown-display {
+        font-size: 2rem;
+    }
+    
+    /* Filters mobile */
+    .filters {
+        grid-template-columns: 1fr;
+    }
+    
+    /* Departments mobile - cards instead of grid */
+    .departments-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+    
+    .department-card {
+        padding: 1rem;
+    }
+    
+    /* Modal mobile */
+    .modal-content {
+        margin: 10% auto;
+        width: 95%;
+        padding: 1.5rem;
+    }
+    
+    .modal-actions {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    
+    .modal-actions .btn {
+        width: 100%;
+    }
+    
+    /* Admin mobile adjustments */
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+    }
+    
+    .stat-card {
+        padding: 1rem;
+    }
+    
+    .stat-value {
+        font-size: 1.5rem;
+    }
+    
+    .metrics-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .audit-filters {
+        grid-template-columns: 1fr;
+    }
+    
+    .form-actions {
+        flex-direction: column;
+    }
+    
+    .form-actions .btn {
+        width: 100%;
+    }
+}
+
+/* Medium devices (tablets, 768px and up) */
+@media (min-width: 576px) and (max-width: 767.98px) {
+    .student-info {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+    
+    .departments-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .filters {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Large devices (desktops, 992px and up) */
+@media (min-width: 768px) and (max-width: 991.98px) {
+    .departments-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .stats-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+/* Extra large devices (large desktops, 1200px and up) */
+@media (min-width: 992px) {
+    .departments-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* Touch-friendly adjustments */
+@media (hover: none) and (pointer: coarse) {
+    .btn {
+        min-height: 44px;
+        padding: 0.875rem 1.5rem;
+    }
+    
+    .form-group input,
+    .form-group select {
+        min-height: 44px;
+        padding: 0.875rem;
+    }
+    
+    .department-card {
+        padding: 1.25rem;
+    }
+    
+    .nav-item a {
+        min-height: 44px;
+        display: flex;
+        align-items: center;
+    }
+    
+    .language-toggle {
+        min-height: 44px;
+        padding: 0.875rem;
+    }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+    :root {
+        --border-color: #000000;
+        --text-light: #000000;
+        --background-light: #ffffff;
+    }
+    
+    .department-card {
+        border-width: 2px;
+    }
+    
+    .btn {
+        border: 2px solid currentColor;
+    }
+    
+    .form-group input,
+    .form-group select {
+        border-width: 2px;
+    }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+    
+    .countdown-display.warning {
+        animation: none;
+    }
+    
+    .department-card:hover {
+        transform: none;
+    }
+    
+    .btn:hover {
+        transform: none;
+    }
+}
+
+/* Print styles */
+@media print {
+    .header-controls,
+    .btn,
+    .modal,
+    .admin-sidebar {
+        display: none !important;
+    }
+    
+    .container,
+    .admin-content {
+        max-width: none;
+        padding: 0;
+    }
+    
+    .departments-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .department-card {
+        break-inside: avoid;
+        border: 1px solid #000;
+        margin-bottom: 1rem;
+    }
+    
+    body {
+        background: white;
+        color: black;
+    }
+    
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Landscape orientation adjustments */
+@media screen and (orientation: landscape) and (max-height: 500px) {
+    .countdown-display {
+        font-size: 1.5rem;
+    }
+    
+    .student-info {
+        grid-template-columns: 2fr 1fr;
+    }
+    
+    .header {
+        padding: 0.75rem 0;
+    }
+    
+    .main-content {
+        padding: 1rem 0;
+    }
+}
+
+/* Focus management for keyboard navigation */
+@media (hover: none) {
+    .btn:focus,
+    .form-group input:focus,
+    .form-group select:focus,
+    .nav-item a:focus {
+        outline: 3px solid var(--primary-green);
+        outline-offset: 2px;
+    }
+}
+
+/* Dark mode support (if system preference) */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --background-light: #1a1a1a;
+        --background-white: #2d2d2d;
+        --text-dark: #ffffff;
+        --text-light: #cccccc;
+        --border-color: #404040;
+    }
+    
+    body {
+        background-color: var(--background-light);
+        color: var(--text-dark);
+    }
+    
+    .form-group input,
+    .form-group select {
+        background-color: var(--background-white);
+        color: var(--text-dark);
+    }
+    
+    .modal {
+        background-color: rgba(0,0,0,0.8);
+    }
+}

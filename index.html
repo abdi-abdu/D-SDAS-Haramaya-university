@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Dynamic Student Department Allocation System for Haramaya University">
+    <meta name="keywords" content="Haramaya University, student allocation, department selection, Ethiopia">
+    <meta name="author" content="Haramaya University">
+    <meta name="theme-color" content="#4CAF50">
+    
+    <title>D-SDAS - Haramaya University</title>
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="manifest.json">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/images.jpg">
+    <link rel="apple-touch-icon" href="assets/images.jpg">
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+    <!-- Top Header Bar -->
+    <div class="top-header">
+        <div class="header-content">
+            <div class="header-left">
+                <h1>HARAMAYA UNIVERSITY</h1>
+                <p>OFFICE OF THE REGISTRAR</p>
+            </div>
+            <div class="header-right">
+                <div class="header-links">
+                    <a href="#" class="header-link">
+                        <i class="icon-email">📧</i>
+                        <span data-en="Email iSIMS Alert" data-am="የኢሜይል ማስታወቂያ">Email iSIMS Alert</span>
+                    </a>
+                    <a href="#" class="header-link">
+                        <i class="icon-help">❓</i>
+                        <span data-en="Public Help Center" data-am="የሕዝብ እገዛ ማዕከል">Public Help Center</span>
+                    </a>
+                </div>
+                <select id="languageToggle" class="language-toggle">
+                    <option value="en">English</option>
+                    <option value="am">አማርኛ</option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content Area -->
+    <div class="main-wrapper">
+        <div class="login-container">
+            <div class="login-card">
+                <!-- University Logo -->
+                <div class="logo-section">
+                    <div class="university-logo-placeholder">
+                        <div class="logo-circle">
+                            <span>HU</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Login Title -->
+                <div class="login-title">
+                    <h2 data-en="LOGIN TO SECURE ACCESS" data-am="ደህንነቱ የተጠበቀ መግቢያ">LOGIN TO SECURE ACCESS</h2>
+                </div>
+                
+                <!-- Login Form -->
+                <form id="loginForm" class="login-form">
+                    <div class="form-group">
+                        <label for="studentId" data-en="Username" data-am="የተጠቃሚ ስም">Username</label>
+                        <input type="text" id="studentId" name="studentId" placeholder="Username" required>
+                        <span class="error-message" id="studentIdError"></span>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="password" data-en="Password" data-am="የይለፍ ቃል">Password</label>
+                        <input type="password" id="password" name="password" placeholder="Password" required>
+                        <span class="error-message" id="passwordError"></span>
+                    </div>
+                    
+                    <button type="submit" class="login-btn" data-en="Login" data-am="ግባ">Login</button>
+                </form>
+                
+                <!-- Admin Link -->
+                <div class="admin-access">
+                    <a href="admin-login.html" data-en="Administrator Access" data-am="የአስተዳዳሪ መግቢያ">Administrator Access</a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Activate Windows Watermark -->
+        <div class="watermark">
+            <span data-en="Activate Windows" data-am="ዊንዶውስን አንቃ">Activate Windows</span>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p>
+                <span data-en="Copyright © 2025" data-am="የቅጂ መብት © 2025">Copyright © 2025</span>
+                <a href="https://www.haramaya.edu.et" target="_blank">Haramaya University</a>
+                <span data-en="All rights reserved." data-am="ሁሉም መብቶች የተጠበቁ ናቸው።">All rights reserved.</span>
+            </p>
+        </div>
+    </footer>
+
+    <script src="js/language.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

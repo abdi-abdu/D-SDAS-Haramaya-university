@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Admin Dashboard - D-SDAS Haramaya University">
+    <meta name="theme-color" content="#dc3545">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Admin Dashboard - D-SDAS</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/hu-logo.png">
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/admin.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+    <div class="admin-container">
+        <header class="admin-header">
+            <div class="logo-section">
+                <img src="assets/hu-logo.png" alt="Haramaya University Logo" class="logo">
+                <div class="title-section">
+                    <h1>D-SDAS Admin</h1>
+                    <p data-en="System Administration" data-am="የሲስተም አስተዳደር">System Administration</p>
+                </div>
+            </div>
+            <div class="header-controls">
+                <select id="languageToggle" class="language-toggle">
+                    <option value="en">English</option>
+                    <option value="am">አማርኛ</option>
+                </select>
+                <button id="adminLogoutBtn" class="btn btn-secondary" data-en="Logout" data-am="ውጣ">Logout</button>
+            </div>
+        </header>
+
+        <div class="admin-layout">
+            <nav class="admin-sidebar">
+                <ul class="nav-menu">
+                    <li class="nav-item active">
+                        <a href="#dashboard" data-section="dashboard" data-en="Dashboard" data-am="ዳሽቦርድ">Dashboard</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#upload" data-section="upload" data-en="Upload Data" data-am="መረጃ ስቀል">Upload Data</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#configure" data-section="configure" data-en="Configure Round" data-am="ዙር አዋቅር">Configure Round</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#metrics" data-section="metrics" data-en="System Metrics" data-am="የሲስተም መለኪያዎች">System Metrics</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#audit" data-section="audit" data-en="Audit Logs" data-am="የቁጥጥር ምዝገባዎች">Audit Logs</a>
+                    </li>
+                </ul>
+            </nav>
+
+            <main class="admin-content">
+                <!-- Dashboard Section -->
+                <section id="dashboard" class="content-section active">
+                    <h2 data-en="System Overview" data-am="የሲስተም አጠቃላይ እይታ">System Overview</h2>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <h3 data-en="Total Students" data-am="ጠቅላላ ተማሪዎች">Total Students</h3>
+                            <div class="stat-value" id="totalStudents">0</div>
+                        </div>
+                        <div class="stat-card">
+                            <h3 data-en="Active Round" data-am="ንቁ ዙር">Active Round</h3>
+                            <div class="stat-value" id="activeRound">None</div>
+                        </div>
+                        <div class="stat-card">
+                            <h3 data-en="Submissions" data-am="ማስገቢያዎች">Submissions</h3>
+                            <div class="stat-value" id="totalSubmissions">0</div>
+                        </div>
+                        <div class="stat-card">
+                            <h3 data-en="Departments" data-am="ዲፓርትመንቶች">Departments</h3>
+                            <div class="stat-value" id="totalDepartments">0</div>
+                        </div>
+                    </div>
+
+                    <div class="recent-activity">
+                        <h3 data-en="Recent Activity" data-am="የቅርብ ጊዜ እንቅስቃሴ">Recent Activity</h3>
+                        <div class="activity-list" id="activityList">
+                            <!-- Activity items will be loaded here -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Upload Section -->
+                <section id="upload" class="content-section">
+                    <h2 data-en="Upload Placement Data" data-am="የምደባ መረጃ ስቀል">Upload Placement Data</h2>
+                    
+                    <div class="upload-container">
+                        <div class="upload-area" id="uploadArea">
+                            <div class="upload-icon">📁</div>
+                            <h3 data-en="Drop files here or click to browse" data-am="ፋይሎችን እዚህ ይጣሉ ወይም ለማሰስ ይጫኑ">Drop files here or click to browse</h3>
+                            <p data-en="Accepted formats: CSV, Excel (.xlsx)" data-am="የተቀበሉ ቅርጾች: CSV, Excel (.xlsx)">Accepted formats: CSV, Excel (.xlsx)</p>
+                            <input type="file" id="fileInput" accept=".csv,.xlsx" multiple hidden>
+                        </div>
+                        
+                        <div class="upload-progress" id="uploadProgress" style="display: none;">
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="progressFill"></div>
+                            </div>
+                            <p class="progress-text" id="progressText">Uploading...</p>
+                        </div>
+                        
+                        <div class="upload-results" id="uploadResults" style="display: none;">
+                            <h4 data-en="Upload Results" data-am="የስቀላ ውጤቶች">Upload Results</h4>
+                            <div class="results-content" id="resultsContent"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Configure Section -->
+                <section id="configure" class="content-section">
+                    <h2 data-en="Configure Allocation Round" data-am="የምደባ ዙር አዋቅር">Configure Allocation Round</h2>
+                    
+                    <div class="config-form">
+                        <div class="form-group">
+                            <label for="roundStartDate" data-en="Round Start Date & Time" data-am="የዙር መጀመሪያ ቀን እና ሰዓት">Round Start Date & Time</label>
+                            <input type="datetime-local" id="roundStartDate" class="form-control">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="roundEndDate" data-en="Round End Date & Time" data-am="የዙር መጨረሻ ቀን እና ሰዓት">Round End Date & Time</label>
+                            <input type="datetime-local" id="roundEndDate" class="form-control">
+                        </div>
+                        
+                        <div class="algorithm-weights">
+                            <h3 data-en="Algorithm Weights" data-am="የአልጎሪዝም ክብደቶች">Algorithm Weights</h3>
+                            
+                            <div class="weight-control">
+                                <label for="rankWeight" data-en="Admission Rank Weight" data-am="የመግቢያ ደረጃ ክብደት">Admission Rank Weight</label>
+                                <input type="range" id="rankWeight" min="0" max="100" value="60" class="slider">
+                                <span class="weight-value" id="rankWeightValue">60%</span>
+                            </div>
+                            
+                            <div class="weight-control">
+                                <label for="preferenceWeight" data-en="Preference Weight" data-am="የምርጫ ክብደት">Preference Weight</label>
+                                <input type="range" id="preferenceWeight" min="0" max="100" value="30" class="slider">
+                                <span class="weight-value" id="preferenceWeightValue">30%</span>
+                            </div>
+                            
+                            <div class="weight-control">
+                                <label for="capacityWeight" data-en="Capacity Weight" data-am="የአቅም ክብደት">Capacity Weight</label>
+                                <input type="range" id="capacityWeight" min="0" max="100" value="10" class="slider">
+                                <span class="weight-value" id="capacityWeightValue">10%</span>
+                            </div>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button id="saveConfigBtn" class="btn btn-primary" data-en="Save Configuration" data-am="ማዋቀሪያ አስቀምጥ">Save Configuration</button>
+                            <button id="sealRoundBtn" class="btn btn-danger" data-en="Seal Round" data-am="ዙር ዝጋ">Seal Round</button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Metrics Section -->
+                <section id="metrics" class="content-section">
+                    <h2 data-en="System Metrics" data-am="የሲስተም መለኪያዎች">System Metrics</h2>
+                    
+                    <div class="metrics-grid">
+                        <div class="metric-card">
+                            <h3 data-en="Department Utilization" data-am="የዲፓርትመንት አጠቃቀም">Department Utilization</h3>
+                            <div class="chart-placeholder" id="utilizationChart">
+                                <p data-en="Chart will be displayed here" data-am="ገበታ እዚህ ይታያል">Chart will be displayed here</p>
+                            </div>
+                        </div>
+                        
+                        <div class="metric-card">
+                            <h3 data-en="Student Distribution" data-am="የተማሪዎች ስርጭት">Student Distribution</h3>
+                            <div class="chart-placeholder" id="distributionChart">
+                                <p data-en="Chart will be displayed here" data-am="ገበታ እዚህ ይታያል">Chart will be displayed here</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Audit Section -->
+                <section id="audit" class="content-section">
+                    <h2 data-en="Audit Logs" data-am="የቁጥጥር ምዝገባዎች">Audit Logs</h2>
+                    
+                    <div class="audit-filters">
+                        <div class="filter-group">
+                            <label for="auditDateFrom" data-en="From Date:" data-am="ከቀን:">From Date:</label>
+                            <input type="date" id="auditDateFrom" class="form-control">
+                        </div>
+                        <div class="filter-group">
+                            <label for="auditDateTo" data-en="To Date:" data-am="እስከ ቀን:">To Date:</label>
+                            <input type="date" id="auditDateTo" class="form-control">
+                        </div>
+                        <div class="filter-group">
+                            <label for="auditAction" data-en="Action Type:" data-am="የድርጊት አይነት:">Action Type:</label>
+                            <select id="auditAction" class="form-control">
+                                <option value="all" data-en="All Actions" data-am="ሁሉም ድርጊቶች">All Actions</option>
+                                <option value="login" data-en="Login" data-am="መግቢያ">Login</option>
+                                <option value="upload" data-en="Upload" data-am="ስቀላ">Upload</option>
+                                <option value="config" data-en="Configuration" data-am="ማዋቀሪያ">Configuration</option>
+                            </select>
+                        </div>
+                        <button id="filterAuditBtn" class="btn btn-secondary" data-en="Filter" data-am="ማጣሪያ">Filter</button>
+                    </div>
+                    
+                    <div class="audit-table">
+                        <table id="auditLogsTable">
+                            <thead>
+                                <tr>
+                                    <th data-en="Timestamp" data-am="ጊዜ">Timestamp</th>
+                                    <th data-en="User" data-am="ተጠቃሚ">User</th>
+                                    <th data-en="Action" data-am="ድርጊት">Action</th>
+                                    <th data-en="Details" data-am="ዝርዝሮች">Details</th>
+                                    <th data-en="IP Address" data-am="IP አድራሻ">IP Address</th>
+                                </tr>
+                            </thead>
+                            <tbody id="auditLogsBody">
+                                <!-- Audit logs will be loaded here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- Seal Round Confirmation Modal -->
+    <div id="sealRoundModal" class="modal">
+        <div class="modal-content">
+            <h3 data-en="Seal Allocation Round" data-am="የምደባ ዙር ዝጋ">Seal Allocation Round</h3>
+            <div class="warning-message">
+                <p data-en="⚠️ WARNING: This action cannot be undone!" data-am="⚠️ ማስጠንቀቂያ: ይህ ድርጊት መልሶ ሊቀየር አይችልም!">⚠️ WARNING: This action cannot be undone!</p>
+                <p data-en="Sealing the round will:" data-am="ዙሩን መዝጋት:">Sealing the round will:</p>
+                <ul>
+                    <li data-en="Prevent any further student submissions" data-am="ተጨማሪ የተማሪ ማስገቢያዎችን ይከለክላል">Prevent any further student submissions</li>
+                    <li data-en="Finalize all allocation decisions" data-am="ሁሉንም የምደባ ውሳኔዎች ያጠናቅቃል">Finalize all allocation decisions</li>
+                    <li data-en="Generate final placement results" data-am="የመጨረሻ የምደባ ውጤቶችን ያመነጫል">Generate final placement results</li>
+                </ul>
+            </div>
+            <div class="modal-actions">
+                <button id="confirmSealRound" class="btn btn-danger" data-en="Confirm Seal" data-am="መዝጋትን አረጋግጥ">Confirm Seal</button>
+                <button id="cancelSealRound" class="btn btn-secondary" data-en="Cancel" data-am="ሰርዝ">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/language.js"></script>
+    <script src="js/admin-auth.js"></script>
+    <script src="js/admin-dashboard.js"></script>
+    <script src="js/admin-upload.js"></script>
+    <script src="js/admin-config.js"></script>
+</body>
+</html>

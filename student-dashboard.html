@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Student Dashboard - D-SDAS Haramaya University">
+    <meta name="theme-color" content="#2d5016">
+    <title>Student Dashboard - D-SDAS</title>
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="manifest.json">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/hu-logo.png">
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo-section">
+                <img src="assets/hu-logo.png" alt="Haramaya University Logo" class="logo">
+                <div class="title-section">
+                    <h1>D-SDAS</h1>
+                    <p data-en="Student Dashboard" data-am="የተማሪ ዳሽቦርድ">Student Dashboard</p>
+                </div>
+            </div>
+            <div class="header-controls">
+                <select id="languageToggle" class="language-toggle">
+                    <option value="en">English</option>
+                    <option value="am">አማርኛ</option>
+                </select>
+                <button id="logoutBtn" class="btn btn-secondary" data-en="Logout" data-am="ውጣ">Logout</button>
+            </div>
+        </header>
+
+        <div class="student-info">
+            <div class="info-card">
+                <h3 data-en="Student Information" data-am="የተማሪ መረጃ">Student Information</h3>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <label data-en="Name:" data-am="ስም:">Name:</label>
+                        <span id="studentName">Loading...</span>
+                    </div>
+                    <div class="info-item">
+                        <label data-en="Admission Rank:" data-am="የመግቢያ ደረጃ:">Admission Rank:</label>
+                        <span id="admissionRank">Loading...</span>
+                    </div>
+                    <div class="info-item">
+                        <label data-en="Campus:" data-am="ካምፓስ:">Campus:</label>
+                        <select id="campusSelector">
+                            <option value="main" data-en="Main Campus" data-am="ዋና ካምፓስ">Main Campus</option>
+                            <option value="harar" data-en="Harar Campus" data-am="ሐረር ካምፓስ">Harar Campus</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="countdown-card">
+                <h3 data-en="Time Remaining" data-am="የቀረ ጊዜ">Time Remaining</h3>
+                <div id="countdownTimer" class="countdown-display">
+                    <span id="hours">00</span>:<span id="minutes">00</span>:<span id="seconds">00</span>
+                </div>
+                <p class="countdown-label" data-en="Until allocation round ends" data-am="የምደባ ዙር እስከሚያልቅ ድረስ">Until allocation round ends</p>
+            </div>
+        </div>
+
+        <div class="filters-section">
+            <div class="filters">
+                <div class="filter-group">
+                    <label for="campusFilter" data-en="Filter by Campus:" data-am="በካምፓስ ማጣሪያ:">Filter by Campus:</label>
+                    <select id="campusFilter">
+                        <option value="all" data-en="All Campuses" data-am="ሁሉም ካምፓሶች">All Campuses</option>
+                        <option value="main" data-en="Main Campus" data-am="ዋና ካምፓስ">Main Campus</option>
+                        <option value="harar" data-en="Harar Campus" data-am="ሐረር ካምፓስ">Harar Campus</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="collegeFilter" data-en="Filter by College:" data-am="በኮሌጅ ማጣሪያ:">Filter by College:</label>
+                    <select id="collegeFilter">
+                        <option value="all" data-en="All Colleges" data-am="ሁሉም ኮሌጆች">All Colleges</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="searchDepartment" data-en="Search Department:" data-am="ዲፓርትመንት ፈልግ:">Search Department:</label>
+                    <input type="text" id="searchDepartment" placeholder="Type department name...">
+                </div>
+            </div>
+        </div>
+
+        <div class="departments-section">
+            <h2 data-en="Department Allocation Probabilities" data-am="የዲፓርትመንት ምደባ ዕድሎች">Department Allocation Probabilities</h2>
+            
+            <div class="departments-container">
+                <div class="departments-grid" id="departmentsGrid">
+                    <!-- Departments will be loaded here -->
+                </div>
+            </div>
+        </div>
+
+        <div class="binding-choice-section">
+            <div class="choice-card">
+                <h3 data-en="Make Your Binding Choice" data-am="የመጨረሻ ምርጫዎን ያድርጉ">Make Your Binding Choice</h3>
+                <div class="choice-form" id="choiceForm">
+                    <div class="form-group">
+                        <label for="selectedDepartment" data-en="Select Department:" data-am="ዲፓርትመንት ይምረጡ:">Select Department:</label>
+                        <select id="selectedDepartment" required>
+                            <option value="" data-en="Choose a department..." data-am="ዲፓርትመንት ይምረጡ...">Choose a department...</option>
+                        </select>
+                    </div>
+                    <button type="button" id="submitChoiceBtn" class="btn btn-primary" data-en="Submit Binding Choice" data-am="የመጨረሻ ምርጫ አስገባ">Submit Binding Choice</button>
+                </div>
+                
+                <div class="choice-status" id="choiceStatus" style="display: none;">
+                    <div class="status-message">
+                        <h4 data-en="Choice Submitted" data-am="ምርጫ ተላከ">Choice Submitted</h4>
+                        <p data-en="Your binding choice has been recorded." data-am="የመጨረሻ ምርጫዎ ተመዝግቧል።">Your binding choice has been recorded.</p>
+                        <div class="cooldown-timer">
+                            <span data-en="Next change available in:" data-am="ቀጣዩ ለውጥ የሚቻለው በ:">Next change available in:</span>
+                            <span id="cooldownTimer">30:00</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confirmation Modal -->
+    <div id="confirmationModal" class="modal">
+        <div class="modal-content">
+            <h3 data-en="Confirm Your Choice" data-am="ምርጫዎን ያረጋግጡ">Confirm Your Choice</h3>
+            <p data-en="Are you sure you want to select this department? This choice is binding and cannot be easily changed." data-am="ይህን ዲፓርትመንት መምረጥ እርግጠኛ ነዎት? ይህ ምርጫ የመጨረሻ ነው እና በቀላሉ ሊቀየር አይችልም።">Are you sure you want to select this department? This choice is binding and cannot be easily changed.</p>
+            <div class="selected-dept-info" id="selectedDeptInfo"></div>
+            <div class="modal-actions">
+                <button id="confirmChoice" class="btn btn-primary" data-en="Confirm" data-am="አረጋግጥ">Confirm</button>
+                <button id="cancelChoice" class="btn btn-secondary" data-en="Cancel" data-am="ሰርዝ">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/language.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script src="js/timer.js"></script>
+</body>
+</html>
